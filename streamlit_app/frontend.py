@@ -30,7 +30,12 @@ if st.button("Predict Premium Category"):
     }
 
     try:
+        # response = requests.post(API_URL, json=input_data)
+        # result = response.json()
+
         response = requests.post(API_URL, json=input_data)
+        st.write("Status Code:", response.status_code)
+        st.write("Response:", response.text)
         result = response.json()
 
         if response.status_code == 200 and "response" in result:
