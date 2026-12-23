@@ -33,3 +33,6 @@ jobs:
 
       - name: Deploy ML application
         run: databricks bundle deploy --target dev
+
+      - name: Start and deploy Databricks App
+        run: databricks bundle run ml_insurance_app --target dev
