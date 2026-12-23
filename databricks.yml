@@ -6,7 +6,7 @@ targets:
   dev:
     mode: development
     workspace:
-      host: ${env.DATABRICKS_HOST}
+      host: ${ vars.DATABRICKS_HOST }
 
 resources:
   apps:
