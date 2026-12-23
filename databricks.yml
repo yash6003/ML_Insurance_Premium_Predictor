@@ -1,0 +1,9 @@
+
+bundle:
+  name: ml-insurance-premium-predictor
+
+resources:
+  apps:
+    ml_insurance_app:
+      name: ml-insurance-predictor
+      source_code_path: .
