@@ -19,3 +19,4 @@ resources:
         - name: backend
           app:
             name: ml-insurance-predictor
+            permission: CAN_USE
