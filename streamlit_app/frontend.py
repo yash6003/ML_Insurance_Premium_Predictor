@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-API_URL = "https://YOUR-API-APP.azurewebsites.net/predict" 
+API_URL = "https://ml-insurance-predictor-7474651597621194.aws.databricksapps.com" 
 
 st.title("Insurance Premium Category Predictor")
 st.markdown("Enter your details below:")
