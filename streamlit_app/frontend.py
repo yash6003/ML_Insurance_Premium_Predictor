@@ -1,7 +1,18 @@
 import streamlit as st
 import requests
+import os
+from databricks.sdk import WorkspaceClient
 
-API_URL = "https://ml-insurance-predictor-7474651597621194.aws.databricksapps.com" 
+# API_URL = "https://ml-insurance-predictor-7474651597621194.aws.databricksapps.com" 
+
+w = WorkspaceClient()
+
+backend_name = os.environ["BACKEND_APP"]
+backend = w.apps.get(name=backend_name)
+
+API_URL = backend.url + "/predict"
+
+headers = w.config.authenticate()
 
 st.title("Insurance Premium Category Predictor")
 st.markdown("Enter your details below:")
@@ -32,11 +43,7 @@ if st.button("Predict Premium Category"):
     try:
         # response = requests.post(API_URL, json=input_data)
         # result = response.json()
-
-        response = requests.post(API_URL, json=input_data)
-        st.write("Status Code:", response.status_code)
-        st.write("Response:", response.text)
-        result = response.json()
+        response = requests.post(API_URL,json=input_data,headers=headers)
 
         if response.status_code == 200 and "response" in result:
             prediction = result["response"]
